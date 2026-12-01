@@ -143,6 +143,19 @@
                     currentRight.replaceWith(nextRight.cloneNode(true));
                 } else if (!nextRight && currentRight) {
                     currentRight.remove();
+                } else if (nextRight && !currentRight && currentContainer) {
+                    const mainEl = currentContainer.querySelector("main.main");
+                    if (mainEl) {
+                        currentContainer.insertBefore(nextRight.cloneNode(true), mainEl);
+                    }
+                }
+
+                const mainMenu = document.getElementById("main-menu");
+                const toggleMenuBtn = document.getElementById("toggle-menu");
+                if (window.innerWidth < 768 && mainMenu && mainMenu.classList.contains("show")) {
+                    mainMenu.classList.remove("show");
+                    document.body.classList.remove("show-menu");
+                    if (toggleMenuBtn) toggleMenuBtn.classList.remove("is-active");
                 }
 
                 document.title = parsed.title;

@@ -1,0 +1,127 @@
+{{ define "body-class" }}template-books{{ end }}
+
+{{ define "main" }}
+    <header class="books-header-card">
+        <div class="books-header-card__top">
+            <span class="books-header-card__icon" aria-hidden="true">
+                {{ partial "helper/icon" "book" }}
+            </span>
+            <div class="books-header-card__titles">
+                <h1 class="books-header-card__title">{{ .Title }}</h1>
+                {{ with .Params.description }}
+                    <p class="books-header-card__subtitle">{{ . }}</p>
+                {{ end }}
+            </div>
+            {{ with .Params.books }}
+                <span class="books-header-card__count">{{ len . }} {{ cond (eq (len .) 1) "Book" "Books" }}</span>
+            {{ end }}
+        </div>
+        {{ with .Content }}
+            <div class="books-header-card__intro">
+                {{ . }}
+            </div>
+        {{ end }}
+    </header>
+
+    <section class="book-list" aria-label="Reading list">
+        {{ range $index, $book := .Params.books }}
+            {{- $image := dict -}}
+            {{- if $book.image -}}
+                {{- $image = partial "helper/image" (dict "Image" $book.image "Resources" $.Resources "Context" $) -}}
+            {{- end -}}
+            <article class="book-card">
+                <div class="book-card__cover">
+                    {{- if $image.Permalink -}}
+                        {{- if $book.link -}}
+                            <a href="{{ $book.link }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $book.title }} cover">
+                                <img src="{{ $image.Permalink }}" alt="Cover of {{ $book.title }}" loading="lazy"
+                                    {{ with $image.Width }}width="{{ . }}"{{ end }}
+                                    {{ with $image.Height }}height="{{ . }}"{{ end }}>
+                            </a>
+                        {{- else -}}
+                            <img src="{{ $image.Permalink }}" alt="Cover of {{ $book.title }}" loading="lazy"
+                                {{ with $image.Width }}width="{{ . }}"{{ end }}
+                                {{ with $image.Height }}height="{{ . }}"{{ end }}>
+                        {{- end -}}
+                    {{- else -}}
+                        <div class="book-card__cover-placeholder" aria-hidden="true">
+                            {{ partial "helper/icon" "book" }}
+                            <span>{{ $book.title }}</span>
+                        </div>
+                    {{- end -}}
+                </div>
+
+                <div class="book-card__details">
+                    <div class="book-card__header">
+                        <div class="book-card__heading">
+                            <h2 class="book-card__title">
+                                {{- if $book.link -}}
+                                    <a href="{{ $book.link }}" target="_blank" rel="noopener noreferrer">{{ $book.title }}</a>
+                                {{- else -}}
+                                    {{- $book.title -}}
+                                {{- end -}}
+                            </h2>
+                            {{ with $book.author }}
+                                <p class="book-card__author">by {{ . }}</p>
+                            {{ end }}
+                        </div>
+
+                        {{ with $book.status }}
+                            <span class="book-card__status">{{ . }}</span>
+                        {{ end }}
+                    </div>
+
+                    {{- if isset $book "rating" -}}
+                        {{- $rating := float $book.rating -}}
+                        {{- if gt $rating 0.0 -}}
+                            <div class="book-card__rating" aria-label="My rating: {{ $book.rating }} out of 5 stars">
+                                <div class="book-card__stars" aria-hidden="true">
+                                    {{- range $star := slice 1 2 3 4 5 -}}
+                                        {{- $starFloat := float $star -}}
+                                        {{- $halfThreshold := sub $starFloat 0.5 -}}
+                                        {{- if ge $rating $starFloat -}}
+                                            <svg class="book-star book-star--full" viewBox="0 0 24 24" width="18" height="18">
+                                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                                            </svg>
+                                        {{- else if ge $rating $halfThreshold -}}
+                                            <svg class="book-star book-star--half" viewBox="0 0 24 24" width="18" height="18">
+                                                <defs>
+                                                    <linearGradient id="half-star-{{ $index }}-{{ $star }}">
+                                                        <stop offset="50%" stop-color="currentColor"/>
+                                                        <stop offset="50%" stop-color="transparent"/>
+                                                    </linearGradient>
+                                                </defs>
+                                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="url(#half-star-{{ $index }}-{{ $star }})" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                                            </svg>
+                                        {{- else -}}
+                                            <svg class="book-star book-star--empty" viewBox="0 0 24 24" width="18" height="18">
+                                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                                            </svg>
+                                        {{- end -}}
+                                    {{- end -}}
+                                </div>
+                                <span class="book-card__rating-score">{{ $book.rating }} / 5</span>
+                            </div>
+                        {{- else -}}
+                            <div class="book-card__rating book-card__rating--unrated">
+                                <span class="book-card__rating-score">Currently reading — rating pending</span>
+                            </div>
+                        {{- end -}}
+                    {{- end -}}
+
+                    {{ with $book.description }}
+                        <div class="book-card__description">
+                            {{ $.RenderString . }}
+                        </div>
+                    {{ end }}
+                </div>
+            </article>
+        {{ end }}
+    </section>
+
+    {{- partial "footer/footer" . -}}
+{{ end }}
+
+{{ define "right-sidebar" }}
+    {{ partial "sidebar/right.html" (dict "Context" . "Scope" "homepage") }}
+{{ end }}

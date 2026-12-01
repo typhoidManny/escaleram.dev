@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="Archives">
 <meta name="twitter:description" content="">
     <link rel="shortcut icon" href="/img/ladder.png" />
-<link rel="stylesheet" href="/css/custom.min.367e03514cb466cfb02d440dcad6e5386d3f0f7d32df525822b7790e64a9caf2.css">
+<link rel="stylesheet" href="/css/custom.min.b6c0af33bfd26850031ead28406a26759c7fab7e4ddbab0de4b48562f2be8fd2.css">
 
     </head>
     <body class="template-archives">
@@ -46,7 +46,47 @@
         }
     })();
 </script>
-<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+<aside class="site-top-banner" id="site-top-banner" role="region" aria-label="Reading list announcement">
+    <div class="site-top-banner__inner">
+        <p class="site-top-banner__content">
+            <span class="site-top-banner__icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-book" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0" />
+  <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0" />
+  <line x1="3" y1="6" x2="3" y2="19" />
+  <line x1="12" y1="6" x2="12" y2="19" />
+  <line x1="21" y1="6" x2="21" y2="19" />
+</svg>
+
+            </span>
+            <span class="site-top-banner__text">Curious what I&#39;ve been reading lately?</span>
+            <a class="site-top-banner__link" href="/books/">Check out my reading list &amp; ratings →</a>
+        </p>
+        <button class="site-top-banner__dismiss" id="site-top-banner-dismiss" type="button" aria-label="Dismiss banner">&times;</button>
+    </div>
+</aside>
+<script>
+    (() => {
+        const storageKey = "escaleram-top-banner-dismissed";
+        const banner = document.getElementById("site-top-banner");
+        if (!banner) return;
+
+        try {
+            if (sessionStorage.getItem(storageKey) === "1") {
+                banner.remove();
+                return;
+            }
+        } catch (_) {}
+
+        document.getElementById("site-top-banner-dismiss")?.addEventListener("click", () => {
+            try {
+                sessionStorage.setItem(storageKey, "1");
+            } catch (_) {}
+            banner.remove();
+        });
+    })();
+</script><div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
     <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="Toggle Menu">
         <span class="hamburger-box">
             <span class="hamburger-inner"></span>
@@ -145,6 +185,24 @@
 
                 
                 <span>Links</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/books/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-book" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0" />
+  <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0" />
+  <line x1="3" y1="6" x2="3" y2="19" />
+  <line x1="12" y1="6" x2="12" y2="19" />
+  <line x1="21" y1="6" x2="21" y2="19" />
+</svg>
+
+                
+                <span>Books</span>
             </a>
         </li>
         
@@ -605,6 +663,19 @@
                     currentRight.replaceWith(nextRight.cloneNode(true));
                 } else if (!nextRight && currentRight) {
                     currentRight.remove();
+                } else if (nextRight && !currentRight && currentContainer) {
+                    const mainEl = currentContainer.querySelector("main.main");
+                    if (mainEl) {
+                        currentContainer.insertBefore(nextRight.cloneNode(true), mainEl);
+                    }
+                }
+
+                const mainMenu = document.getElementById("main-menu");
+                const toggleMenuBtn = document.getElementById("toggle-menu");
+                if (window.innerWidth < 768 && mainMenu && mainMenu.classList.contains("show")) {
+                    mainMenu.classList.remove("show");
+                    document.body.classList.remove("show-menu");
+                    if (toggleMenuBtn) toggleMenuBtn.classList.remove("is-active");
                 }
 
                 document.title = parsed.title;
@@ -700,9 +771,14 @@
                 <article>
     <a href="/p/rfid/">
         <div class="article-details">
-            <h2 class="article-title">13.56 MHz RFID/NFC Smartcards</h2>
-                <footer class="article-meta"><time datetime="2026-11-29T05:58:40Z">Sunday, November 29, 2026</time>
+            <h2 class="article-title">Recycling Old Smart Cards</h2>
+                <footer class="article-meta"><time datetime="2026-11-30T05:58:40Z">Monday, November 30, 2026</time>
                 </footer></div>
+        <div class="article-image">
+            <img alt="Recycling Old Smart Cards" height="60" loading="lazy" src="/p/rfid/Board_hu_9d4440c484a57e71.jpg" srcset="/p/rfid/Board_hu_9d4440c484a57e71.jpg 1x, /p/rfid/Board_hu_22c0f7744bc7e4af.jpg 2x" width="60">
+
+        </div>
+        
     </a>
 </article>
             

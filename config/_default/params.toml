@@ -12,6 +12,12 @@ favicon = "img/ladder.png"
 # lastmod = sort by last modified date, in descending order
 SortBy              = "default"
 
+[topBanner]
+    enabled  = true
+    text     = "Curious what I've been reading lately?"
+    linkText = "Check out my reading list & ratings →"
+    url      = "/books/"
+
 [footer]
     since      = 2026
     customText = ""

@@ -1,0 +1,43 @@
+{{- $banner := .Site.Params.topBanner -}}
+{{- $enabled := true -}}
+{{- if isset $banner "enabled" -}}
+    {{- $enabled = $banner.enabled -}}
+{{- end -}}
+{{- if $enabled -}}
+{{- $text := default "Curious what I've been reading lately?" $banner.text -}}
+{{- $linkText := default "Check out my reading list & ratings →" $banner.linkText -}}
+{{- $url := default ("/books/" | relLangURL) $banner.url -}}
+<aside class="site-top-banner" id="site-top-banner" role="region" aria-label="Reading list announcement">
+    <div class="site-top-banner__inner">
+        <p class="site-top-banner__content">
+            <span class="site-top-banner__icon" aria-hidden="true">
+                {{ partial "helper/icon" "book" }}
+            </span>
+            <span class="site-top-banner__text">{{ $text }}</span>
+            <a class="site-top-banner__link" href="{{ $url }}">{{ $linkText }}</a>
+        </p>
+        <button class="site-top-banner__dismiss" id="site-top-banner-dismiss" type="button" aria-label="Dismiss banner">&times;</button>
+    </div>
+</aside>
+<script>
+    (() => {
+        const storageKey = "escaleram-top-banner-dismissed";
+        const banner = document.getElementById("site-top-banner");
+        if (!banner) return;
+
+        try {
+            if (sessionStorage.getItem(storageKey) === "1") {
+                banner.remove();
+                return;
+            }
+        } catch (_) {}
+
+        document.getElementById("site-top-banner-dismiss")?.addEventListener("click", () => {
+            try {
+                sessionStorage.setItem(storageKey, "1");
+            } catch (_) {}
+            banner.remove();
+        });
+    })();
+</script>
+{{- end -}}
