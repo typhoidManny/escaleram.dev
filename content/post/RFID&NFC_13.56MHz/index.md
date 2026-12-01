@@ -19,15 +19,11 @@ toc: true
 ---
 ## Intro
 
-This is a project using high-frequency RFID to program smartcards for use with NFC on smartphones. In this case, I program the smartcards to hold a URL to my website! With a few more steps you can have these cards hold on to things like Spotify playlists, passwords, or program them to activate a smart lock.
+This is a project using high-frequency RFID to program smart cards for use with NFC on smartphones. In this case, I program the smart cards to hold a URL to my website! With a few more steps you can have these cards hold on to things like Spotify playlists, passwords, or program them to activate a smart lock.
+
+The end product is a handheld device that can read, program, wipe, format, and clone smart cards in the MIFARE Classic 1K/4K, MIFARE Ultralight, NTAG213/215/216, and similar cards
 
 ## Hardware
-
-<div style="text-align: center">
-
-### Cameras
-
-</div>
 
     - adafruit PN532 RFID/NFC Shield
     - 128px64p I2C OLED Display
@@ -40,7 +36,7 @@ This is a project using high-frequency RFID to program smartcards for use with N
 
 </div>
 
-I chose to wire up the PN532 via SPI, since my display is using the I2C bus. This way there would be no chance for competing for the bus while trying to read or write data.
+I chose to wire up the PN532 via SPI, since my display is using I2C. This way theres no competition for the I2C bus while reading or writing data to cards.
 
 The table below shows how the SPI pins should be wired up between the PN532 and ESP32:
 
