@@ -24,7 +24,7 @@ books:
     description: "A digestable overview the the physical and virtual stack that connects our world."
 
   - title: "Computing: A Concise History"
-    author: "gPaul E. Ceruzzi"
+    author: "Paul E. Ceruzzi"
     status: "Read"
     rating: 3.75
     image: "cover-1.svg"
