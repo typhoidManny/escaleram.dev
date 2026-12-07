@@ -30,7 +30,7 @@ In this case, I program the smart cards to hold a URL to my website.
 ## Hardware
 
     - adafruit PN532 RFID/NFC Shield
-    - 128px64p I2C OLED Display
+    - 128x64 SSD1306 I2C OLED Display
     - ESP32-WROOM-32
     - 13.56 MHz smartcard(s)
 
@@ -55,6 +55,8 @@ The table below shows how the SPI wiring of the PN532 shield to the ESP32:
 | 5V | VIN 5V |
 | GND | GND |
 
+![Wiring](./WIRING.png)
+
 I2C wiring for the OLED is a bit simpler. The OLED needs a lower voltage, so youll need another power line.
 
 | OLED | ESP32 |
@@ -77,12 +79,12 @@ I2C wiring for the OLED is a bit simpler. The OLED needs a lower voltage, so you
 | Command | Description |
 | --- | --- | --- |
 | READ | Default mode for scanning cards. Parses the output to determine card type, data type, and displays it in the correct format.| ![READ_URL](./READ_URL.jpg) |
-| WRITE | Send a raw text or URL style payload to the card. Parses card type to determine correct headers for that particular card's usage with smartphones. | ![WRITE_TEXT](./WRITE_TEXT.jpg) |
-| FORMAT | Formats blank or improperly formatted cards for use with the same protocols as the WRITE command.| ![FORMAT](./)| 
-| WIPE | Function designed to wipe the payloads and attempt to unlock cards with the most common lock configurations (basically the recycling function) | ![WIPE](./WIPING.jpg)|
-| COPY | Copies data from cards for writing to a new card | ![COPY](./)|
+| WRITE | Send a raw text or URL style payload to the card.| ![WRITE_TEXT](./WRITE_TEXT.jpg) |
+| FORMAT | Formats blank or improperly formatted cards for use with the right protocol.| ![FORMAT](./FORMAT.jpg)| 
+| WIPE | Designed to wipe payloads and attempt to unlock proprietary cards via the most common lock configurations| ![WIPE](./WIPING.jpg)|
+| COPY | Copies data from cards for writing to a new card | ![COPY](./COPY.JPG)|
 
-
+The READ and FORMAT commands are smart in the sense that they recognize the card type to determine the correct headers for that particular card to work with smartphones.
 
 #### Specific Content
 

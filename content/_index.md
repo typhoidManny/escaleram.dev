@@ -6,4 +6,4 @@ menu:
         params:
             icon: home
 ---
-🏗️ This website is under construction! 🏗️
+This website is under construction! 🏗️ Come back in the new year!

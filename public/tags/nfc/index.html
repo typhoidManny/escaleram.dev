@@ -1,26 +1,26 @@
 <!DOCTYPE html>
 <html lang="en-us" dir="ltr">
-    <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset='utf-8'>
+    <head><meta charset='utf-8'>
 <meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="🥼🛠️🔬 | 🖥️🧠💾">
 <title>NFC</title>
 
 
-<link rel="canonical" href="http://localhost:1313/tags/nfc/">
+<link rel="canonical" href="https://escaleram.dev/tags/nfc/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
 
 
-<link rel="stylesheet" href="/scss/style.min.6c875234350e518395efbf51958523b0852fb2215ab8cb81358f9317153eba2d.css"><meta property='og:title' content="NFC">
+<link rel="stylesheet" href="/scss/style.min.9dd7af98b07e23aa7c309e65c71433b5c71d75c419497ec33c3d448971d40405.css"><meta property='og:title' content="NFC">
 <meta property='og:description' content="🥼🛠️🔬 | 🖥️🧠💾">
-<meta property='og:url' content='http://localhost:1313/tags/nfc/'>
+<meta property='og:url' content='https://escaleram.dev/tags/nfc/'>
 <meta property='og:site_name' content='escaleram.dev'>
 <meta property='og:type' content='website'><meta property='og:updated_time' content=' 2026-11-30T05:58:40&#43;00:00 '/>
 <meta name="twitter:title" content="NFC">
-<meta name="twitter:description" content="🥼🛠️🔬 | 🖥️🧠💾"><link rel="alternate" type="application/rss&#43;xml" href="http://localhost:1313/tags/nfc/index.xml">
+<meta name="twitter:description" content="🥼🛠️🔬 | 🖥️🧠💾"><link rel="alternate" type="application/rss&#43;xml" href="https://escaleram.dev/tags/nfc/index.xml">
     <link rel="shortcut icon" href="/img/ladder.png" />
-<link rel="stylesheet" href="/css/custom.min.367e03514cb466cfb02d440dcad6e5386d3f0f7d32df525822b7790e64a9caf2.css">
+<link rel="stylesheet" href="/css/custom.min.dc5fc00dba86ba160d257a57506450ffefd76e6b5f2713f616bc58857662adb6.css">
 
     </head>
     <body class="">
@@ -63,7 +63,8 @@
             <span class="site-top-banner__text">Curious what I&#39;ve been reading lately?</span>
             <a class="site-top-banner__link" href="/books/">Check out my reading list &amp; ratings →</a>
         </p>
-        <button class="site-top-banner__dismiss" id="site-top-banner-dismiss" type="button" aria-label="Dismiss banner">&times;</button>
+        <button class="site-top-banner__dismiss" id="site-top-banner-dismiss" type="button"
+            aria-label="Dismiss banner">&times;</button>
     </div>
 </aside>
 <script>
@@ -77,12 +78,12 @@
                 banner.remove();
                 return;
             }
-        } catch (_) {}
+        } catch (_) { }
 
         document.getElementById("site-top-banner-dismiss")?.addEventListener("click", () => {
             try {
                 sessionStorage.setItem(storageKey, "1");
-            } catch (_) {}
+            } catch (_) { }
             banner.remove();
         });
     })();
@@ -185,6 +186,24 @@
 
                 
                 <span>Links</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/books/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-book" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0" />
+  <path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0" />
+  <line x1="3" y1="6" x2="3" y2="19" />
+  <line x1="12" y1="6" x2="12" y2="19" />
+  <line x1="21" y1="6" x2="21" y2="19" />
+</svg>
+
+                
+                <span>Books</span>
             </a>
         </li>
         
@@ -645,6 +664,19 @@
                     currentRight.replaceWith(nextRight.cloneNode(true));
                 } else if (!nextRight && currentRight) {
                     currentRight.remove();
+                } else if (nextRight && !currentRight && currentContainer) {
+                    const mainEl = currentContainer.querySelector("main.main");
+                    if (mainEl) {
+                        currentContainer.insertBefore(nextRight.cloneNode(true), mainEl);
+                    }
+                }
+
+                const mainMenu = document.getElementById("main-menu");
+                const toggleMenuBtn = document.getElementById("toggle-menu");
+                if (window.innerWidth < 768 && mainMenu && mainMenu.classList.contains("show")) {
+                    mainMenu.classList.remove("show");
+                    document.body.classList.remove("show-menu");
+                    if (toggleMenuBtn) toggleMenuBtn.classList.remove("is-active");
                 }
 
                 document.title = parsed.title;
@@ -871,7 +903,7 @@
                 <footer class="article-meta"><time datetime="2026-11-30T05:58:40Z">Monday, November 30, 2026</time>
                 </footer></div>
         <div class="article-image">
-            <img alt="Recycling Old Smart Cards" height="60" loading="lazy" src="/p/rfid/Board_hu_9d4440c484a57e71.jpg" srcset="/p/rfid/Board_hu_9d4440c484a57e71.jpg 1x, /p/rfid/Board_hu_22c0f7744bc7e4af.jpg 2x" width="60">
+            <img alt="Recycling Old Smart Cards" height="60" loading="lazy" src="/p/rfid/Board_hu_ad51797450149ea6.jpg" srcset="/p/rfid/Board_hu_ad51797450149ea6.jpg 1x, /p/rfid/Board_hu_c4650e8e89076af5.jpg 2x" width="60">
 
         </div>
         
@@ -896,8 +928,310 @@
             </main>
         </div>
         
-<script type="text/javascript" src="/ts/main.4a5a621c399fbf5257975c725d9c222f5fcea3c68fc7e511af01e32174186d31.js" defer></script>
+<script type="text/javascript" src="/ts/main.1ff1e5fdc4e178ed422e50aa407526dc552f26342d729343fded19416194382c.js" defer></script>
 
+<canvas class="seasonal-effect-canvas" id="seasonal-effect-canvas" aria-hidden="true"></canvas>
+<button
+    class="seasonal-effect-toggle"
+    id="seasonal-effect-toggle"
+    type="button"
+    data-theme="winter"
+    data-label="snow"
+    aria-pressed="true"
+>
+    <span class="seasonal-effect-toggle__icon" aria-hidden="true">❄️</span>
+    <span class="seasonal-effect-toggle__text">Turn off snow</span>
+</button>
+<script>
+(() => {
+    const canvas = document.getElementById("seasonal-effect-canvas");
+    const toggle = document.getElementById("seasonal-effect-toggle");
+    if (!canvas || !toggle) return;
 
-    </body>
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const theme = toggle.dataset.theme;
+    const label = toggle.dataset.label;
+    const textEl = toggle.querySelector(".seasonal-effect-toggle__text");
+    const storageKey = `escaleram-seasonal-effect-${theme}`;
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let enabled = true;
+    try {
+        const saved = localStorage.getItem(storageKey);
+        if (saved === "off") enabled = false;
+        else if (saved === "on") enabled = true;
+        else if (reducedMotion) enabled = false;
+    } catch (_) {
+        if (reducedMotion) enabled = false;
+    }
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let particles = [];
+    let rafId = null;
+    let lastTime = 0;
+
+    function isDarkMode() {
+        return document.documentElement.dataset.scheme === "dark";
+    }
+
+    function rand(min, max) {
+        return Math.random() * (max - min) + min;
+    }
+
+    function getParticleCount() {
+        const base = Math.min(Math.max(Math.floor(window.innerWidth / 24), 24), 75);
+        if (theme === "summer") return Math.floor(base * 0.7);
+        if (theme === "autumn") return Math.floor(base * 0.65);
+        if (theme === "spring") return Math.floor(base * 0.75);
+        return base;
+    }
+
+    function createParticle(randomY) {
+        const y = randomY ? rand(0, height) : rand(-40, -10);
+        if (theme === "winter") {
+            return {
+                x: rand(0, width),
+                y,
+                r: rand(1.5, 4.2),
+                vy: rand(28, 72),
+                vx: rand(-12, 12),
+                swayAmp: rand(12, 34),
+                swayFreq: rand(0.5, 1.4),
+                phase: rand(0, Math.PI * 2),
+                alpha: rand(0.45, 0.92),
+            };
+        }
+        if (theme === "spring") {
+            const colors = ["#f9c6d3", "#f7a8be", "#fde2e9", "#f48fb1"];
+            return {
+                x: rand(0, width),
+                y,
+                size: rand(5, 9.5),
+                vy: rand(26, 58),
+                vx: rand(10, 32),
+                swayAmp: rand(16, 40),
+                swayFreq: rand(0.7, 1.6),
+                phase: rand(0, Math.PI * 2),
+                rot: rand(0, Math.PI * 2),
+                vRot: rand(-1.8, 1.8),
+                alpha: rand(0.55, 0.9),
+                color: colors[Math.floor(Math.random() * colors.length)],
+            };
+        }
+        if (theme === "autumn") {
+            const colors = ["#d95d39", "#e07a22", "#c43c29", "#e6a82e", "#a84220"];
+            return {
+                x: rand(0, width),
+                y,
+                size: rand(7, 13),
+                vy: rand(30, 66),
+                vx: rand(-14, 24),
+                swayAmp: rand(22, 52),
+                swayFreq: rand(0.6, 1.4),
+                phase: rand(0, Math.PI * 2),
+                rot: rand(0, Math.PI * 2),
+                vRot: rand(-2.2, 2.2),
+                alpha: rand(0.65, 0.95),
+                color: colors[Math.floor(Math.random() * colors.length)],
+            };
+        }
+        
+        return {
+            x: rand(0, width),
+            y: rand(0, height),
+            r: rand(1.8, 3.8),
+            vx: rand(-14, 14),
+            vy: rand(-12, 12),
+            phase: rand(0, Math.PI * 2),
+            pulseSpeed: rand(1.2, 2.8),
+            driftFreq: rand(0.4, 1.1),
+        };
+    }
+
+    function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const target = getParticleCount();
+        if (particles.length < target) {
+            while (particles.length < target) particles.push(createParticle(true));
+        } else if (particles.length > target) {
+            particles.length = target;
+        }
+    }
+
+    function drawSnow(p, dark) {
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = dark ? "#ffffff" : "#94b8d8";
+        ctx.shadowColor = dark ? "rgba(255, 255, 255, 0.55)" : "rgba(100, 145, 190, 0.35)";
+        ctx.shadowBlur = p.r * 1.4;
+        ctx.fill();
+        ctx.restore();
+    }
+
+    function drawPetal(p) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.moveTo(0, -p.size * 0.6);
+        ctx.bezierCurveTo(p.size * 0.6, -p.size * 0.5, p.size * 0.6, p.size * 0.5, 0, p.size * 0.65);
+        ctx.bezierCurveTo(-p.size * 0.6, p.size * 0.5, -p.size * 0.6, -p.size * 0.5, 0, -p.size * 0.6);
+        ctx.fill();
+        ctx.restore();
+    }
+
+    function drawLeaf(p) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.moveTo(0, -p.size * 0.7);
+        ctx.quadraticCurveTo(p.size * 0.75, -p.size * 0.15, 0, p.size * 0.75);
+        ctx.quadraticCurveTo(-p.size * 0.75, -p.size * 0.15, 0, -p.size * 0.7);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(0, 0, 0, 0.15)";
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(0, -p.size * 0.55);
+        ctx.lineTo(0, p.size * 0.65);
+        ctx.stroke();
+        ctx.restore();
+    }
+
+    function drawFirefly(p, t, dark) {
+        const glow = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * p.pulseSpeed + p.phase));
+        const radius = p.r * (2.6 + glow * 1.4);
+        ctx.save();
+        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, radius);
+        if (dark) {
+            grad.addColorStop(0, `rgba(255, 245, 160, ${0.9 * glow})`);
+            grad.addColorStop(0.4, `rgba(245, 200, 70, ${0.45 * glow})`);
+            grad.addColorStop(1, "rgba(245, 200, 70, 0)");
+        } else {
+            grad.addColorStop(0, `rgba(235, 165, 20, ${0.85 * glow})`);
+            grad.addColorStop(0.4, `rgba(245, 185, 40, ${0.38 * glow})`);
+            grad.addColorStop(1, "rgba(245, 185, 40, 0)");
+        }
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+    }
+
+    function step(now) {
+        if (!enabled) return;
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+        const t = now / 1000;
+        const dark = isDarkMode();
+
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            if (theme === "summer") {
+                p.x += (p.vx + Math.sin(t * p.driftFreq + p.phase) * 10) * dt;
+                p.y += (p.vy + Math.cos(t * p.driftFreq + p.phase) * 10) * dt;
+                if (p.x < -20) p.x = width + 20;
+                else if (p.x > width + 20) p.x = -20;
+                if (p.y < -20) p.y = height + 20;
+                else if (p.y > height + 20) p.y = -20;
+                drawFirefly(p, t, dark);
+            } else {
+                p.y += p.vy * dt;
+                p.x += (p.vx + Math.sin(t * p.swayFreq + p.phase) * p.swayAmp) * dt;
+                if (p.rot !== undefined) p.rot += p.vRot * dt;
+
+                if (p.y > height + 25) {
+                    particles[i] = createParticle(false);
+                    continue;
+                }
+                if (p.x < -30) p.x = width + 30;
+                else if (p.x > width + 30) p.x = -30;
+
+                if (theme === "winter") drawSnow(p, dark);
+                else if (theme === "spring") drawPetal(p);
+                else if (theme === "autumn") drawLeaf(p);
+            }
+        }
+
+        rafId = requestAnimationFrame(step);
+    }
+
+    function start() {
+        if (rafId !== null) return;
+        canvas.style.display = "block";
+        resize();
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(step);
+    }
+
+    function stop() {
+        if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+        }
+        ctx.clearRect(0, 0, width, height);
+        canvas.style.display = "none";
+    }
+
+    function updateUI() {
+        toggle.setAttribute("aria-pressed", enabled ? "true" : "false");
+        toggle.classList.toggle("is-disabled", !enabled);
+        if (textEl) {
+            textEl.textContent = enabled ? `Turn off ${label}` : `Turn on ${label}`;
+        }
+    }
+
+    toggle.addEventListener("click", () => {
+        enabled = !enabled;
+        try {
+            localStorage.setItem(storageKey, enabled ? "on" : "off");
+        } catch (_) {}
+        updateUI();
+        if (enabled) start();
+        else stop();
+    });
+
+    document.addEventListener("visibilitychange", () => {
+        if (!enabled) return;
+        if (document.hidden) {
+            if (rafId !== null) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+            }
+        } else {
+            lastTime = performance.now();
+            if (rafId === null) rafId = requestAnimationFrame(step);
+        }
+    });
+
+    window.addEventListener("resize", () => {
+        if (enabled) resize();
+    });
+
+    updateUI();
+    if (enabled) start();
+    else stop();
+})();
+</script></body>
 </html>

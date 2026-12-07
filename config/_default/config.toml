@@ -16,3 +16,7 @@ disqusShortname = "manny"
 
 [pagination]
     pagerSize = 5
+
+# Options: "winter", "spring", "summer", "autumn" (or "fall"), "none"
+[params.seasonalEffect]
+    theme = "winter"
