@@ -16,19 +16,19 @@ menu:
 # and set `image: "filename.jpg"`, or pass a full https:// URL.
 # Set `rating` from 0 to 5 (supports half-stars like 4.5; set to 0 if still reading).
 books:
-  - title: "Book Title One"
-    author: "Author Name"
+  - title: "The Internet Stack"
+    author: ""
     status: "Currently Reading"
-    rating: 4.5
-    image: "cover-1.svg"
-    description: "Replace this placeholder with a short description of what the book is about and what stood out to you so far."
+    rating: 4
+    image "cover-1.svg"
+    description: "A digestable overview the the physical and virtual stack that connects our world."
 
-  - title: "Book Title Two"
-    author: "Author Name"
-    status: "Finished"
-    rating: 5
-    image: "cover-2.svg"
-    description: "Another slot for a recent favorite — drop a cover image into `content/page/books/` and update the title, rating, and notes."
+  - title: "Computing: A Concise History"
+    author: "gPaul E. Ceruzzi"
+    status: "Read"
+    rating: 3.75
+    image: "cover-1.svg"
+    description: "A short easy-read discussing how the modern information age came to be. While it is dayed, all the main themes are still relevant."
 
   - title: "Book Title Three"
     author: "Author Name"
@@ -38,4 +38,4 @@ books:
     description: "Short takeaway or review notes on the book. Markdown formatting like *italics*, **bold**, and [links](https://escaleram.dev/) works here too."
 ---
 
-A running log of books on my nightstand — technical deep dives, sci-fi, and everything in between.
+A running log of books on my nightstand. I've been on a kick with MIT Press CompSci books lately!
