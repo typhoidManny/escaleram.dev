@@ -1,6 +1,6 @@
 ---
-title: Posts
-description: Things I decided to blurb on
+title: CompSci
+description: Beep-boop!
 image:
 
 # Badge style

@@ -5,7 +5,9 @@ slug: frigate
 date: 2026-10-29 15:38:40+0000
 image: frigateScreenshot.jpg
 categories:
-    - Post
+    - AI
+    - Security
+    - CompSci
 tags:
     - Tutorial
 weight: 1       # You can add weight to some posts to override the default sorting (date descending)

@@ -820,8 +820,28 @@
 
     <div class="tagCloud-tags">
         
+            <a href="/categories/compsci/">
+                CompSci
+            </a>
+        
+            <a href="/categories/ai/">
+                AI
+            </a>
+        
+            <a href="/categories/embedded/">
+                Embedded
+            </a>
+        
+            <a href="/categories/esp-32/">
+                ESP-32
+            </a>
+        
             <a href="/categories/post/">
-                Posts
+                Post
+            </a>
+        
+            <a href="/categories/security/">
+                Security
             </a>
         
     </div>
@@ -886,7 +906,7 @@
 
         <div class="section-card">
             <div class="section-details">
-                <h3 class="section-count">1 page</h3>
+                <h3 class="section-count">6 pages</h3>
                 <h1 class="section-term">Categories</h1>
                 
             </div>
@@ -897,16 +917,101 @@
         <section class="article-list--compact">
             
                 <article>
-    <a href="/categories/post/">
+    <a href="/categories/compsci/">
         <div class="article-details">
-            <h2 class="article-title">Posts</h2>
-                <footer class="article-meta"><span class="article-description">Things I decided to blurb on</span>
+            <h2 class="article-title">CompSci</h2>
+                <footer class="article-meta"><span class="article-description">Beep-boop!</span>
+                </footer></div>
+    </a>
+</article>
+            
+                <article>
+    <a href="/categories/embedded/">
+        <div class="article-details">
+            <h2 class="article-title">Embedded</h2>
+                <footer class="article-meta"><span class="article-description">1 page</span>
+                </footer></div>
+    </a>
+</article>
+            
+                <article>
+    <a href="/categories/esp-32/">
+        <div class="article-details">
+            <h2 class="article-title">ESP-32</h2>
+                <footer class="article-meta"><span class="article-description">My favorite little microcontroller.</span>
+                </footer></div>
+    </a>
+</article>
+            
+                <article>
+    <a href="/categories/ai/">
+        <div class="article-details">
+            <h2 class="article-title">AI</h2>
+                <footer class="article-meta"><span class="article-description">1 page</span>
+                </footer></div>
+    </a>
+</article>
+            
+                <article>
+    <a href="/categories/security/">
+        <div class="article-details">
+            <h2 class="article-title">Security</h2>
+                <footer class="article-meta"><span class="article-description">Staying Safe from prying eyes.</span>
                 </footer></div>
     </a>
 </article>
             
         </section>
-    <footer class="site-footer">
+    <nav
+        class="pagination"
+        role="navigation"
+        aria-label="pagination"
+        data-total="2"
+        data-first-url="/categories/"
+        data-format-url="/categories/page/2/"><a
+            class="page-link disabled"aria-disabled="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-left"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M15 6l-6 6l6 6" /></svg>
+        </a><a
+            class="page-link current"
+            aria-label="Page 1"aria-current="page">
+            1
+        </a><a
+            class="page-link "href="/categories/page/2/"aria-label="Page 2">
+            2
+        </a><a
+            class="page-link "href="/categories/page/2/"
+                aria-label="Next page">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+        </a>
+    </nav>
+
+    <dialog id="pagination-jump-dialog" aria-labelledby="pagination-jump-title">
+        <form method="dialog" class="pagination-jump-form">
+            <header>
+                <label id="pagination-jump-title" class="title" for="pagination-jump-input">
+                    Jump to page
+                </label>
+                <span class="subtitle">(1 - 2)</span>
+            </header>
+            <div class="pagination-jump-input-group">
+                <input
+                    type="number"
+                    id="pagination-jump-input"
+                    min="1"
+                    max="2"
+                    autofocus
+                    autocomplete="off"
+                    required>
+                <button type="submit" class="btn btn-primary">
+                    Go
+                </button>
+            </div>
+            <div class="pagination-jump-hint">
+                <kbd>Enter</kbd>
+                <span>Press Enter to jump</span>
+            </div>
+        </form>
+    </dialog><footer class="site-footer">
     <section class="copyright">
         &copy; 
         

@@ -5,7 +5,9 @@ slug: rfid
 date: 2026-11-30 05:58:40+0000
 image: Board.jpg
 categories:
-    - Post
+    - Embedded
+    - ESP-32
+    - CompSci
 tags:
     - RFID
     - NFC

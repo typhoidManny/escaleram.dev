@@ -17,10 +17,16 @@
     <loc>https://escaleram.dev/categories/</loc>
     <lastmod>2026-11-30T05:58:40+00:00</lastmod>
   </url><url>
-    <loc>https://escaleram.dev/tags/nfc/</loc>
+    <loc>https://escaleram.dev/categories/compsci/</loc>
     <lastmod>2026-11-30T05:58:40+00:00</lastmod>
   </url><url>
-    <loc>https://escaleram.dev/categories/post/</loc>
+    <loc>https://escaleram.dev/categories/embedded/</loc>
+    <lastmod>2026-11-30T05:58:40+00:00</lastmod>
+  </url><url>
+    <loc>https://escaleram.dev/categories/esp-32/</loc>
+    <lastmod>2026-11-30T05:58:40+00:00</lastmod>
+  </url><url>
+    <loc>https://escaleram.dev/tags/nfc/</loc>
     <lastmod>2026-11-30T05:58:40+00:00</lastmod>
   </url><url>
     <loc>https://escaleram.dev/post/</loc>
@@ -32,8 +38,17 @@
     <loc>https://escaleram.dev/tags/</loc>
     <lastmod>2026-11-30T05:58:40+00:00</lastmod>
   </url><url>
+    <loc>https://escaleram.dev/categories/ai/</loc>
+    <lastmod>2026-10-29T15:38:40+00:00</lastmod>
+  </url><url>
+    <loc>https://escaleram.dev/categories/security/</loc>
+    <lastmod>2026-10-29T15:38:40+00:00</lastmod>
+  </url><url>
     <loc>https://escaleram.dev/tags/tutorial/</loc>
     <lastmod>2026-10-29T15:38:40+00:00</lastmod>
+  </url><url>
+    <loc>https://escaleram.dev/categories/post/</loc>
+    <lastmod>2026-10-24T21:12:00+00:00</lastmod>
   </url><url>
     <loc>https://escaleram.dev/tags/rambles/</loc>
     <lastmod>2026-10-24T21:12:00+00:00</lastmod>
